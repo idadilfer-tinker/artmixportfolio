@@ -223,6 +223,24 @@
     .impact li b{font-size:28px}
     .blk.impact .c8,.blk.cs .c8{grid-column:1/-1}
   }
+
+/* current-work gate */
+.gate{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.gate[hidden]{display:none}
+.gate-box{width:100%;max-width:400px;background:#fff;border:1px solid var(--line);padding:34px 30px 28px;box-shadow:0 24px 60px rgba(0,0,0,.08)}
+.gate-box .k{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 14px}
+.gate-box h2{font-size:22px;font-weight:500;line-height:1.25;margin:0 0 8px}
+.gate-box p.s{margin:0 0 22px;color:var(--mute);font-size:14px;line-height:1.5}
+.gate-box input{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1px solid #D9D6D0;border-radius:0;background:#fff;color:var(--ink);outline:none}
+.gate-box input:focus{border-color:var(--ink)}
+.gate-box .err{min-height:18px;font-size:12.5px;color:#C2410C;margin:8px 0 6px}
+.gate-box .b{display:flex;flex-direction:column;gap:10px}
+.gate-box button{font:inherit;font-size:14px;padding:13px 16px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:#fff}
+.gate-box button.alt{background:transparent;color:var(--ink);border-color:transparent;text-decoration:underline;text-underline-offset:3px;padding:6px}
+.gate-box button:hover{opacity:.85}
+.gate-box.shake{animation:gs .35s}
+@keyframes gs{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.gate-box.shake{animation:none}}
 </style>
 </head>
 <body>
@@ -239,6 +257,18 @@
     <div class="tags"><span>Lead Product Designer</span><span>12+ years</span><span>AI-native</span><span>B2B · B2C · 0→1</span><span>Health · Fintech</span><span>London · hybrid or remote</span></div>
     <p class="avail" style="margin-bottom:0">Open to senior product design roles</p>
   </section>
+
+  <div id="current-work" hidden>
+  <article class="row grid link">
+    <a class="strip" href="https://magpie.magnaven.com" target="_blank" rel="noopener"><img src="/current/magpie-desktop.webp" alt="Magpie homepage: find the people who need your product now"><img src="/current/magpie-mobile.webp" alt="Magpie on mobile" style="background:none"></a>
+    <a class="c4 meta" href="https://magpie.magnaven.com" target="_blank" rel="noopener"><h2>Magpie</h2><div class="yr">2026 · Current work · magpie.magnaven.com</div><p>An AI-powered method that helps start-ups find their real early adopters, interview them well and turn them into advocates.</p><div class="tags"><span>Product strategy</span><span>AI interviewing</span><span>Brand design</span></div></a>
+  </article>
+
+  <article class="row grid link">
+    <a class="strip" href="https://evakin.magnaven.com" target="_blank" rel="noopener"><img src="/current/evakin-desktop.webp" alt="EVAKIN homepage: care at home, without carrying it alone"><img src="/current/evakin-mobile.webp" alt="EVAKIN on mobile" style="background:none"></a>
+    <a class="c4 meta" href="https://evakin.magnaven.com" target="_blank" rel="noopener"><h2>EVAKIN</h2><div class="yr">2026 · Current work · evakin.magnaven.com</div><p>Care at home, connected. Carers, nurses, doctors and family around a parent at home, with EVA keeping everyone in the loop.</p><div class="tags"><span>Service design</span><span>Product design</span><span>Brand design</span></div></a>
+  </article>
+  </div>
 
   <article class="row grid link">
     <a class="strip" href="#journey-fertility"><img class="gif" src="/portfolio%204/assets/jf-bento.webp" alt="Journey Fertility brand and product overview"><img src="/portfolio-update/assets/jf-phone.webp" alt="Journey Fertility hormone test search" style="background:none"></a>
@@ -602,6 +632,42 @@
     });
   });
   route();
+})();
+</script>
+
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-t" hidden>
+  <form class="gate-box" id="gate-form" autocomplete="off">
+    <p class="k">Ida Dilfer · Portfolio</p>
+    <h2 id="gate-t">Seeing current work?</h2>
+    <p class="s">Enter the password you were given to see projects in progress.</p>
+    <input id="gate-pw" type="password" placeholder="Password" aria-label="Password">
+    <div class="err" id="gate-err" aria-live="polite"></div>
+    <div class="b">
+      <button type="submit">See current work</button>
+      <button type="button" class="alt" id="gate-skip">No password? Continue to portfolio</button>
+    </div>
+  </form>
+</div>
+<script>
+(function(){
+  var HASH='4eefc5a6ac302e9871a7bd2ad66058ba4993fdcee4021080fcac96b2767375d0';
+  var g=document.getElementById('gate'),f=document.getElementById('gate-form'),pw=document.getElementById('gate-pw'),err=document.getElementById('gate-err'),cw=document.getElementById('current-work');
+  function get(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
+  function unlock(){cw.hidden=false}
+  function close(){g.hidden=true;document.documentElement.style.overflow=''}
+  var s=get('cw-state');
+  if(s==='open'){unlock();return}
+  if(s==='skip'){return}
+  g.hidden=false;document.documentElement.style.overflow='hidden';setTimeout(function(){pw.focus()},50);
+  async function sha(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+  f.addEventListener('submit',async function(e){
+    e.preventDefault();
+    if(pw.value&&await sha(pw.value.trim())===HASH){set('cw-state','open');unlock();close();document.getElementById('current-work').scrollIntoView({block:'start'})}
+    else{err.textContent='That password isn\u2019t right. Try again, or continue without it.';f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');pw.select()}
+  });
+  document.getElementById('gate-skip').addEventListener('click',function(){set('cw-state','skip');close()});
+  g.addEventListener('keydown',function(e){if(e.key==='Escape'){set('cw-state','skip');close()}});
 })();
 </script>
 </body>
